@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Data Sekolah - SMA Negeri 1 Martapura</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .data-header {
+            background: linear-gradient(135deg, #1a2a3a, #0f1629);
+            padding: 120px 1.5rem 60px;
+            text-align: center;
+            color: white;
+        }
+        .data-header h1 { font-size: 2.5rem; font-family: 'Poppins', sans-serif; margin-bottom: 1rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: -40px;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-10px); }
+        .stat-card i { font-size: 3rem; color: #4DA6FF; margin-bottom: 1rem; }
+        .stat-card .number { font-size: 2.5rem; font-weight: 800; color: #1a2a3a; }
+        .stat-card .label { color: #666; margin-top: 0.5rem; }
+        .teacher-table { overflow-x: auto; margin-bottom: 2rem; }
+        table { width: 100%; background: white; border-radius: 1rem; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        th { background: #4DA6FF; color: white; padding: 1rem; text-align: left; }
+        td { padding: 0.8rem 1rem; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f8faff; }
+        .subject-tag { background: rgba(77,166,255,0.1); color: #4DA6FF; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; display: inline-block; }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #4DA6FF;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+        .back-button:hover { background: #3b8fdf; transform: translateX(-5px); }
+        .student-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .summary-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .summary-card:hover { transform: translateY(-5px); }
+        .summary-card .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .summary-card .icon.male { color: #2b6eb3; }
+        .summary-card .icon.female { color: #e83e8c; }
+        .summary-card .icon.total { color: #4DA6FF; }
+        .summary-card .value { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .gender-chart { display: flex; align-items: center; justify-content: center; gap: 2rem; margin: 2rem 0; flex-wrap: wrap; }
+        .chart-bar { flex: 1; min-width: 200px; }
+        .bar-label { display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.8rem; }
+        .bar { height: 30px; border-radius: 15px; transition: width 0.5s; }
+        .bar.male { background: linear-gradient(90deg, #2b6eb3, #4DA6FF); }
+        .bar.female { background: linear-gradient(90deg, #e83e8c, #f58529); }
+        @media (max-width: 768px) { .data-header h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loader">
+        <div class="loader-logo">SMAN1</div>
+        <p>Memuat data sekolah...</p>
+    </div>
+</div>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="assets/images/logo/logo-sma.png" alt="Logo" class="logo-img" onerror="this.src='https://placehold.co/50x50/4DA6FF/white?text=S'">
+            <span class="logo-text">SMAN 1 Martapura</span>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Beranda</a>
+            <a href="index.html#peraturan" class="nav-link">Peraturan</a>
+            <a href="index.html#ekstrakurikuler" class="nav-link">Ekstrakurikuler</a>
+            <a href="index.html#kepala-sekolah" class="nav-link">Kepala Sekolah</a>
+            <a href="data-sekolah.html" class="nav-link active">Data Sekolah</a>
+            <a href="snbp.html" class="nav-link">🎓 Lolos SNBP</a>
+            <a href="index.html#kontak" class="nav-link">Kontak</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<section class="data-header">
+    <h1><i class="fas fa-database"></i> Data Sekolah</h1>
+    <p>Informasi tentang tenaga pendidik dan jumlah siswa SMA Negeri 1 Martapura</p>
+    <a href="index.html" class="back-button" style="margin-top: 2rem;">
+        <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+    </a>
+</section>
+
+<div class="container" style="padding: 0 1.5rem 80px;">
+    <div class="stats-grid">
+        <div class="stat-card fade-up">
+            <i class="fas fa-chalkboard-user"></i>
+            <div class="number" id="totalGuru">0</div>
+            <div class="label">Tenaga Pendidik</div>
+        </div>
+        <div class="stat-card fade-up">
+            <i class="fas fa-users"></i>
+            <div class="number" id="totalSiswa">0</div>
+            <div class="label">Total Siswa</div>
+        </div>
+        <div class="stat-card fade-up">
+            <i class="fas fa-mars"></i>
+            <div class="number" id="totalLaki">0</div>
+            <div class="label">Siswa Laki-laki</div>
+        </div>
+        <div class="stat-card fade-up">
+            <i class="fas fa-venus"></i>
+            <div class="number" id="totalPerempuan">0</div>
+            <div class="label">Siswa Perempuan</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <span class="badge">Statistik</span>
+        <h2>Rekapitulasi <span class="accent">Siswa</span></h2>
+        <p>Berdasarkan jenis kelamin</p>
+    </div>
+
+    <div class="student-summary">
+        <div class="summary-card fade-up">
+            <div class="icon total"><i class="fas fa-users"></i></div>
+            <div class="value" id="summaryTotal">0</div>
+            <div class="label">Total Siswa</div>
+        </div>
+        <div class="summary-card fade-up">
+            <div class="icon male"><i class="fas fa-mars"></i></div>
+            <div class="value" id="summaryLaki">0</div>
+            <div class="label">Siswa Laki-laki</div>
+        </div>
+        <div class="summary-card fade-up">
+            <div class="icon female"><i class="fas fa-venus"></i></div>
+            <div class="value" id="summaryPerempuan">0</div>
+            <div class="label">Siswa Perempuan</div>
+        </div>
+    </div>
+
+    <div class="gender-chart">
+        <div class="chart-bar">
+            <div class="bar-label"><span><i class="fas fa-mars"></i> Laki-laki</span><span id="persenLaki">0%</span></div>
+            <div class="bar male" id="barLaki" style="width: 0%"></div>
+        </div>
+        <div class="chart-bar">
+            <div class="bar-label"><span><i class="fas fa-venus"></i> Perempuan</span><span id="persenPerempuan">0%</span></div>
+            <div class="bar female" id="barPerempuan" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 3rem;">
+        <span class="badge">Tenaga Pendidik</span>
+        <h2>Daftar <span class="accent">Guru & Mata Pelajaran</span></h2>
+        <p>Guru-guru profesional yang berdedikasi tinggi</p>
+    </div>
+
+    <div class="teacher-table">
+        <table>
+            <thead><tr><th>No</th><th>Nama Guru</th><th>Mata Pelajaran</th><th>Status</th></tr></thead>
+            <tbody id="teacherTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-col"><h4>SMA Negeri 1 Martapura</h4><p>Membangun generasi unggul, berprestasi, dan berkarakter</p></div>
+        <div class="footer-col"><h4>Menu</h4><a href="index.html" class="footer-link">Beranda</a><a href="snbp.html" class="footer-link">🎓 Lolos SNBP</a></div>
+        <div class="footer-col"><h4>Ikuti Kami</h4><a href="https://instagram.com/sman1martapuraokut" target="_blank" class="footer-link"><i class="fab fa-instagram"></i> Instagram</a></div>
+    </div>
+    <div class="footer-bottom"><p>Website dibuat oleh: @telorr_gulunh</p><p>&copy; 2025 SMA Negeri 1 Martapura</p></div>
+</footer>
+
+<script src="data-sekolah.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Selamat! Siswa Lolos SNBP - SMA Negeri 1 Martapura</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .snbp-header {
+            background: linear-gradient(135deg, #0f1629, #1a2a3a);
+            padding: 120px 1.5rem 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .snbp-header::before { content: '🎉'; position: absolute; font-size: 200px; opacity: 0.05; bottom: -50px; right: -50px; pointer-events: none; }
+        .snbp-header h1 { font-size: 2.5rem; font-family: 'Poppins', sans-serif; margin-bottom: 1rem; }
+        .snbp-header h1 i { color: #FFD700; margin-right: 10px; }
+        .badge-snbp { display: inline-block; background: linear-gradient(135deg, #FFD700, #FFA500); padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 700; color: #1a2a3a; margin-bottom: 1rem; font-size: 0.9rem; }
+        .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .student-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .student-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(77,166,255,0.2); }
+        .student-photo { height: 280px; overflow: hidden; position: relative; }
+        .student-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .student-card:hover .student-photo img { transform: scale(1.05); }
+        .student-badge { position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #FFD700, #FFA500); color: #1a2a3a; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700; }
+        .student-info { padding: 1.2rem; text-align: center; }
+        .student-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; color: #1a2a3a; }
+        .student-univ { color: #4DA6FF; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .student-major { color: #666; font-size: 0.8rem; margin-bottom: 0.5rem; }
+        .student-achievement { display: inline-block; background: rgba(77,166,255,0.1); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; color: #4DA6FF; }
+        .filter-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin: 2rem 0; }
+        .filter-btn { padding: 0.5rem 1.2rem; border: none; background: white; border-radius: 50px; font-weight: 500; cursor: pointer; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .filter-btn.active, .filter-btn:hover { background: #4DA6FF; color: white; transform: translateY(-2px); }
+        .counter { text-align: center; margin-bottom: 2rem; }
+        .counter span { background: #4DA6FF; color: white; padding: 0.3rem 1rem; border-radius: 50px; font-weight: 600; }
+        .back-button { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.2); color: white; padding: 0.7rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 500; margin-top: 2rem; transition: all 0.3s; }
+        .back-button:hover { background: #4DA6FF; transform: translateX(-5px); }
+        @media (max-width: 768px) { .snbp-header h1 { font-size: 1.8rem; } .student-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loader">
+        <div class="loader-logo">SMAN1</div>
+        <p>Memuat data siswa berprestasi...</p>
+    </div>
+</div>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="assets/images/logo/logo-sma.png" alt="Logo" class="logo-img" onerror="this.src='https://placehold.co/50x50/4DA6FF/white?text=S'">
+            <span class="logo-text">SMAN 1 Martapura</span>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Beranda</a>
+            <a href="index.html#peraturan" class="nav-link">Peraturan</a>
+            <a href="index.html#ekstrakurikuler" class="nav-link">Ekstrakurikuler</a>
+            <a href="index.html#kepala-sekolah" class="nav-link">Kepala Sekolah</a>
+            <a href="data-sekolah.html" class="nav-link">Data Sekolah</a>
+            <a href="snbp.html" class="nav-link active">🎓 Lolos SNBP</a>
+            <a href="index.html#kontak" class="nav-link">Kontak</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<section class="snbp-header">
+    <div class="badge-snbp"><i class="fas fa-trophy"></i> Prestasi Membanggakan</div>
+    <h1><i class="fas fa-graduation-cap"></i> Selamat! Siswa Lolos SNBP 2025</h1>
+    <p>Sebanyak <strong id="totalSiswaCount">0</strong> siswa telah diterima di Perguruan Tinggi Negeri favorit</p>
+    <a href="index.html" class="back-button"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+</section>
+
+<div class="container" style="padding: 0 1.5rem 80px;">
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Semua Universitas</button>
+        <button class="filter-btn" data-filter="UGM">UGM</button>
+        <button class="filter-btn" data-filter="UI">UI</button>
+        <button class="filter-btn" data-filter="ITB">ITB</button>
+        <button class="filter-btn" data-filter="UNLAM">UNLAM</button>
+        <button class="filter-btn" data-filter="UNMUL">UNMUL</button>
+        <button class="filter-btn" data-filter="UNAIR">UNAIR</button>
+        <button class="filter-btn" data-filter="UNDIP">UNDIP</button>
+        <button class="filter-btn" data-filter="UNPAD">UNPAD</button>
+    </div>
+
+    <div class="counter"><span id="displayCount">Menampilkan 0 siswa</span></div>
+    <div class="student-grid" id="studentGrid"></div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-col"><h4>SMA Negeri 1 Martapura</h4><p>Membangun generasi unggul, berprestasi, dan berkarakter</p></div>
+        <div class="footer-col"><h4>Menu</h4><a href="index.html" class="footer-link">Beranda</a><a href="data-sekolah.html" class="footer-link">Data Sekolah</a></div>
+        <div class="footer-col"><h4>Ikuti Kami</h4><a href="https://instagram.com/sman1martapuraokut" target="_blank" class="footer-link"><i class="fab fa-instagram"></i> Instagram</a></div>
+    </div>
+    <div class="footer-bottom"><p>Website dibuat oleh: @telorr_gulunh</p><p>&copy; 2025 SMA Negeri 1 Martapura</p></div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close-lightbox">&times;</span>
+    <img class="lightbox-content" id="lightboxImg">
+</div>
+
+<script src="snbp.js"></script>
+</body>
+</html>

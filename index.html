@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SMA Negeri 1 Martapura | Unggul, Berprestasi, Berkarakter</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loader">
+        <div class="loader-logo">SMAN1</div>
+        <p>Memuat website...</p>
+    </div>
+</div>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="assets/images/logo/logo-sma.png" alt="Logo" class="logo-img" onerror="this.src='https://placehold.co/50x50/4DA6FF/white?text=S'">
+            <span class="logo-text">SMAN 1 Martapura</span>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Beranda</a>
+            <a href="#peraturan" class="nav-link">Peraturan</a>
+            <a href="#ekstrakurikuler" class="nav-link">Ekstrakurikuler</a>
+            <a href="#kepala-sekolah" class="nav-link">Kepala Sekolah</a>
+            <a href="data-sekolah.html" class="nav-link">Data Sekolah</a>
+            <a href="snbp.html" class="nav-link">🎓 Lolos SNBP</a>
+            <a href="#kontak" class="nav-link">Kontak</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<section id="beranda" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-logo">
+            <img src="assets/images/logo/logo-sma.png" alt="Logo" onerror="this.src='https://placehold.co/100x100/4DA6FF/white?text=SMA'">
+        </div>
+        <h1 class="hero-title" id="typingTitle"></h1>
+        <p class="hero-subtitle">Membangun Generasi Unggul, Berprestasi, dan Berkarakter</p>
+        <div class="hero-buttons">
+            <a href="#ekstrakurikuler" class="btn btn-primary">
+                <i class="fas fa-star"></i> Lihat Ekstrakurikuler
+            </a>
+            <a href="data-sekolah.html" class="btn btn-outline">
+                <i class="fas fa-chalkboard-user"></i> Data Guru & Murid
+            </a>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<section id="peraturan" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="badge">Tata Tertib</span>
+            <h2>Peraturan <span class="accent">Sekolah</span></h2>
+            <p>Membangun generasi yang disiplin dan berkarakter</p>
+        </div>
+        <div class="rules-grid" id="rulesGrid"></div>
+    </div>
+</section>
+
+<section id="ekstrakurikuler" class="section ekskul-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="badge">Ekskul Unggulan</span>
+            <h2>Ekstrakurikuler <span class="accent">Terbaik</span></h2>
+            <p><i class="fab fa-instagram"></i> Klik card untuk mengunjungi Instagram resmi ekskul</p>
+        </div>
+        <div class="ekskul-grid" id="ekskulGrid"></div>
+    </div>
+</section>
+
+<section id="kepala-sekolah" class="section kepala-sekolah-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="badge">Profil</span>
+            <h2>Kepala <span class="accent">Sekolah</span></h2>
+            <p>Pemimpin yang inspiratif dan visioner</p>
+        </div>
+        
+        <div class="kepala-sekolah-card">
+            <div class="kepala-sekolah-foto">
+                <img src="assets/images/kepala-sekolah/foto-kepsek.jpg" alt="Kepala Sekolah" onerror="this.src='https://placehold.co/400x500/4DA6FF/white?text=Kepala+Sekolah'">
+            </div>
+            <div class="kepala-sekolah-info">
+                <h3>PERCOBAAN [Nama Kepala Sekolah]</h3>
+                <p class="jabatan">Kepala Sekolah SMA Negeri 1 Martapura</p>
+                <p class="motto">"Pendidikan adalah senjata paling ampuh untuk mengubah dunia"</p>
+                <div class="info-detail">
+                    <div class="info-item"><i class="fas fa-calendar-alt"></i><span>PERCOBAAN [Tanggal Menjabat]</span></div>
+                    <div class="info-item"><i class="fas fa-graduation-cap"></i><span>PERCOBAAN [Gelar]</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="visi-misi-card">
+            <div class="visi">
+                <h4><i class="fas fa-eye"></i> Visi Kepala Sekolah</h4>
+                <p>"Terwujudnya SMA Negeri 1 Martapura sebagai pusat pendidikan unggul yang menghasilkan generasi beriman, berilmu, berprestasi, dan berdaya saing global"</p>
+            </div>
+            <div class="misi">
+                <h4><i class="fas fa-bullseye"></i> Misi Kepala Sekolah</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Meningkatkan kualitas pembelajaran berbasis teknologi</li>
+                    <li><i class="fas fa-check-circle"></i> Mengembangkan potensi siswa melalui berbagai kegiatan ekstrakurikuler</li>
+                    <li><i class="fas fa-check-circle"></i> Membangun karakter siswa yang berakhlak mulia</li>
+                    <li><i class="fas fa-check-circle"></i> Meningkatkan kompetensi profesional guru</li>
+                    <li><i class="fas fa-check-circle"></i> Menjalin kerjasama untuk kemajuan sekolah</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quote-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Seorang pemimpin tidak dilahirkan, tetapi dibentuk melalui proses belajar, pengalaman, dan ketekunan. Saya percaya setiap siswa memiliki potensi menjadi pemimpin masa depan.</p>
+            <span>- PERCOBAAN [Kepala Sekolah]</span>
+        </div>
+    </div>
+</section>
+
+<section id="galeri" class="section galeri-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="badge">Dokumentasi</span>
+            <h2>Galeri <span class="accent">Kegiatan</span></h2>
+            <p>Momen terbaik siswa-siswi SMA Negeri 1 Martapura</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+</section>
+
+<section id="kontak" class="section kontak-section">
+    <div class="container">
+        <div class="kontak-card">
+            <div class="kontak-info">
+                <h3>SMA Negeri 1 Martapura</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 1, Martapura, Kalimantan Selatan</p>
+                <p><i class="fas fa-phone-alt"></i> (0511) 123456</p>
+                <p><i class="fas fa-envelope"></i> info@sman1martapura.sch.id</p>
+                <div class="social-media">
+                    <h4>Ikuti Kami</h4>
+                    <a href="https://instagram.com/sman1martapuraokut" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i> @sman1martapuraokut
+                    </a>
+                </div>
+            </div>
+            <div class="kontak-map">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Jl. Pendidikan No. 1<br>Martapura, Kalimantan Selatan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>SMA Negeri 1 Martapura</h4>
+            <p>Membangun generasi unggul, berprestasi, dan berkarakter</p>
+        </div>
+        <div class="footer-col">
+            <h4>Menu</h4>
+            <a href="data-sekolah.html" class="footer-link">Data Guru & Murid</a>
+            <a href="snbp.html" class="footer-link">🎓 Lolos SNBP</a>
+        </div>
+        <div class="footer-col">
+            <h4>Ikuti Kami</h4>
+            <a href="https://instagram.com/sman1martapuraokut" target="_blank" class="footer-link">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Website dibuat oleh: @telorr_gulunh</p>
+        <p>&copy; 2025 SMA Negeri 1 Martapura</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close-lightbox">&times;</span>
+    <img class="lightbox-content" id="lightboxImg">
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
